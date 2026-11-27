@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Taller de los Relojes que Guardan Recuerdos — Ari y Ale</title>
+<style>
+  :root {
+    --bg: #16110d;
+    --panel: #231b15;
+    --panel-border: #4a3728;
+    --gold: #e6b85c;
+    --gold-hover: #f5ce7a;
+    --text: #f3ece2;
+    --muted: #b8a996;
+    --success: #4e9a67;
+    --error: #b84a4a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+
+  .book-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--panel);
+    border: 2px solid var(--panel-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+
+  .header {
+    background: #1c1510;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  .scene-badge {
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    background: #2f241b;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--panel-border);
+  }
+
+  .visual-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0e0b08;
+    overflow: hidden;
+    border-bottom: 2px solid var(--panel-border);
+  }
+
+  @keyframes kenBurns {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.06) translate(-1%, -1%); }
+    100% { transform: scale(1) translate(0, 0); }
+  }
+
+  .scene-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: kenBurns 18s ease-in-out infinite;
+  }
+
+  .img-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #2d2219 0%, #120d09 100%);
+    color: var(--muted);
+  }
+
+  .img-fallback code {
+    margin-top: 10px;
+    background: #16110d;
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    font-size: 0.95rem;
+  }
+
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(230, 184, 92, 0.6), transparent),
+      radial-gradient(2px 2px at 70% 20%, rgba(255, 220, 140, 0.5), transparent),
+      radial-gradient(3px 3px at 45% 75%, rgba(230, 184, 92, 0.45), transparent),
+      radial-gradient(2px 2px at 85% 65%, rgba(255, 210, 120, 0.55), transparent);
+    animation: floatDust 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatDust {
+    from { transform: translateY(0px); opacity: 0.5; }
+    to { transform: translateY(-10px); opacity: 1; }
+  }
+
+  .story-body {
+    padding: 28px;
+  }
+
+  .scene-title {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .story-text {
+    font-size: 1.15rem;
+    line-height: 1.75;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1b140f;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    background: var(--gold);
+    color: #16110d;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #16110d;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-hover);
+  }
+
+  .audio-hint {
+    font-family: sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .interaction-box {
+    background: #1c1510;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .interaction-prompt {
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 14px 16px;
+    background: #281f18;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover {
+    border-color: var(--gold);
+    background: #33271e;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .feedback.ok {
+    display: block;
+    background: rgba(78, 154, 103, 0.2);
+    border: 1px solid var(--success);
+    color: #b8f2ca;
+  }
+
+  .feedback.err {
+    display: block;
+    background: rgba(184, 74, 74, 0.2);
+    border: 1px solid var(--error);
+    color: #f7c1c1;
+  }
+
+  .next-container {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>
+</head>
+<body>
+
+<div class="book-container">
+  <div class="header">
+    <h1>El Taller de los Relojes que Guardan Recuerdos</h1>
+    <span class="scene-badge" id="scene-badge">Escena 1</span>
+  </div>
+
+  <div class="visual-stage">
+    <img id="scene-img" class="scene-img" src="./assets/img/escena1.jpg" alt="Escena del cuento"
+         onerror="this.style.display='none'; document.getElementById('img-fallback').style.display='flex';">
+    <div id="img-fallback" class="img-fallback">
+      <p>Guarda la imagen de esta escena en la ruta:</p>
+      <code id="expected-img-name">assets/img/escena1.jpg</code>
+    </div>
+    <div class="particles"></div>
+  </div>
+
+  <div class="story-body">
+    <h2 class="scene-title" id="scene-title"></h2>
+    <p class="story-text" id="story-text"></p>
+
+    <div class="audio-bar">
+      <button class="btn btn-primary" id="btn-play-audio">▶ Escuchar narración</button>
+      <button class="btn" id="btn-stop-audio">⏹ Detener</button>
+      <span class="audio-hint" id="audio-status">Usa tu archivo MP3 en assets/audio/ o la voz del navegador</span>
+      <audio id="local-audio"></audio>
+    </div>
+
+    <div class="interaction-box">
+      <div class="interaction-prompt" id="interaction-prompt"></div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-container" id="next-container"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const scenes = {
+  escena1: {
+    badge: "Escena 1 de 5",
+    title: "La puerta detrás del librero",
+    image: "./assets/img/escena1.jpg",
+    audio: "./assets/audio/escena1.mp3",
+    text: "Era una tarde lluviosa cuando Ari y Ale escucharon un sonido muy extraño... ¡Tic, tac, tic, tac! Pero no venía del reloj de la sala. Venía de una pequeña puerta de madera escondida detrás del librero antiguo. Al abrirla con cuidado, descubrieron un taller secreto lleno de relojes de bolsillo, engranajes de latón y frascos con chispas doradas. Sobre el mostrador había una nota escrita con tinta brillante que decía: 'Para avanzar sin despertar al guardián, toca el reloj que no tiene manecillas, pero sí guarda una luna'.",
+    prompt: "Reto de observación: ¿Qué reloj deben tocar Ari y Ale?",
+    options: [
+      { label: "Un reloj despertador clásico con campanas de bronce", correct: false, msg: "¡Cuidado! Ese tiene manecillas y podría sonar muy fuerte." },
+      { label: "El reloj de bolsillo con fase lunar y sin agujas", correct: true, msg: "¡Exacto! El reloj lunar hace un suave clic y abre el paso sin hacer ruido." },
+      { label: "Un reloj de sol antiguo grabado en piedra", correct: false, msg: "Ese tampoco tiene luna. Revisa bien la pista de la nota." }
+    ],
+    next: "escena2"
+  },
+  escena2: {
+    badge: "Escena 2 de 5",
+    title: "El reloj que devora recuerdos",
+    image: "./assets/img/escena2.jpg",
+    audio: "./assets/audio/escena2.mp3",
+    text: "En el centro del taller, Ari y Ale vieron un enorme reloj de cobre cuya aguja roja giraba hacia atrás. De pronto... ¡Fiuuu! El reloj absorbió una esfera luminosa que guardaba uno de sus recuerdos más divertidos juntas. Un pequeño autómata de madera saltó sobre la mesa y les advirtió: 'Si la aguja llega a las doce, ese recuerdo quedará atrapado para siempre. ¡Rápido, deben decidir por dónde empezar!'",
+    prompt: "Decisión de camino: ¿Qué ruta eligen Ari y Ale?",
+    options: [
+      { label: "Seguir el rastro de polvo dorado con Ari hacia la Mesa de los Engranajes", branch: "escena3A" },
+      { label: "Subir con Ale por la escalera de caracol hacia el Estante de los Frascos", branch: "escena3B" }
+    ]
+  },
+  escena3A: {
+    badge: "Escena 3A de 5",
+    title: "La Mesa de los Engranajes",
+    image: "./assets/img/escena3a.jpg",
+    audio: "./assets/audio/escena3a.mp3",
+    text: "Ari sacó su lupa de latón y examinó los planos sobre la mesa. El mecanismo central necesitaba una pieza de repuesto para frenar el péndulo, pero había tres engranajes distintos sobre el tapete de fieltro. Había que elegir el único que tenía exactamente ocho dientes y un centro en forma de estrella.",
+    prompt: "Acertijo mecánico: Selecciona la pieza correcta",
+    options: [
+      { label: "Engranaje de seis dientes con centro redondo", correct: false, msg: "No encaja en el eje central; tiene muy pocos dientes." },
+      { label: "Engranaje de ocho dientes con centro de estrella", correct: true, msg: "¡Perfecto! La pieza encaja con precisión y frena el avance del reloj." },
+      { label: "Engranaje de doce dientes con centro cuadrado", correct: false, msg: "Ese es demasiado grande para el mecanismo." }
+    ],
+    next: "escena4"
+  },
+  escena3B: {
+    badge: "Escena 3B de 5",
+    title: "El Estante de los Frascos",
+    image: "./assets/img/escena3b.jpg",
+    audio: "./assets/audio/escena3b.mp3",
+    text: "Ale subió con agilidad por la escalera de caracol sosteniendo su libreta. En lo alto, tres frascos de cristal brillaban con luz cálida, pero solo uno contenía el eco real de su recuerdo. Al acercar el oído, uno sonaba como lluvia, otro como el viento... y el tercero guardaba el sonido de sus propias risas.",
+    prompt: "Acertijo sensorial: ¿Cuál frasco guarda su recuerdo?",
+    options: [
+      { label: "El frasco azul que suena como gotas de lluvia", correct: false, msg: "Ese guarda el recuerdo de una tormenta de verano." },
+      { label: "El frasco dorado donde se escuchan sus risas", correct: true, msg: "¡Sí! Al abrirlo, la energía del recuerdo ilumina el mecanismo." },
+      { label: "El frasco verde que suena como el viento", correct: false, msg: "Ese pertenece a una tarde en el bosque." }
+    ],
+    next: "escena4"
+  },
+  escena4: {
+    badge: "Escena 4 de 5",
+    title: "El guardián del tiempo despierto",
+    image: "./assets/img/escena4.jpg",
+    audio: "./assets/audio/escena4.mp3",
+    text: "¡BONG! Una campanada grave retumbó en todo el taller. En lo alto de una viga de madera, un búho mecánico hecho de latón, cuero y plumas de fieltro abrió sus grandes ojos de cristal ámbar. Bajó planeando frente a Ari y Ale y dijo con voz profunda: 'Han demostrado astucia, pero antes de liberar la esfera, respondan esto: ¿qué fue lo primero que vieron brillar al cruzar la puerta del taller?'",
+    prompt: "Prueba de memoria de la Escena 1:",
+    options: [
+      { label: "Un mapa antiguo de estrellas", correct: false, msg: "El búho niega con la cabeza. Intenta recordar la primera escena." },
+      { label: "Frascos con chispas doradas", correct: true, msg: "¡Correcto! El búho inclina sus alas de latón con aprobación." },
+      { label: "Una llave gigante de plata", correct: false, msg: "No había llaves gigantes al entrar. Prueba otra opción." }
+    ],
+    next: "escena5"
+  },
+  escena5: {
+    badge: "Escena 5 de 5 — Final",
+    title: "El regreso del recuerdo",
+    image: "./assets/img/escena5.jpg",
+    audio: "./assets/audio/escena5.mp3",
+    text: "Los ojos del búho mecánico brillaron con aprobación. Con un giro suave de sus alas de latón, detuvo la aguja roja justo un segundo antes de las doce. La esfera luminosa flotó de vuelta hacia las manos de Ari y Ale, llenando el taller de una luz cálida y dorada. Antes de que cruzaran de regreso la puerta del librero, el guardián les entregó dos pequeñas llaves de bolsillo... como recordatorio de que las mejores aventuras siempre se viven juntas.",
+    prompt: "¡Aventura completada!",
+    options: [
+      { label: "↺ Volver a leer desde el principio", restart: true }
+    ]
+  }
+};
+
+let currentKey = "escena1";
+const imgEl = document.getElementById("scene-img");
+const fallbackEl = document.getElementById("img-fallback");
+const expectedNameEl = document.getElementById("expected-img-name");
+const badgeEl = document.getElementById("scene-badge");
+const titleEl = document.getElementById("scene-title");
+const textEl = document.getElementById("story-text");
+const promptEl = document.getElementById("interaction-prompt");
+const optionsEl = document.getElementById("options-grid");
+const feedbackEl = document.getElementById("feedback");
+const nextEl = document.getElementById("next-container");
+const localAudio = document.getElementById("local-audio");
+const audioStatus = document.getElementById("audio-status");
+
+function stopAllAudio() {
+  localAudio.pause();
+  localAudio.currentTime = 0;
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function playNarration(scene) {
+  stopAllAudio();
+  localAudio.src = scene.audio;
+  localAudio.play().then(() => {
+    audioStatus.textContent = "Reproduciendo: " + scene.audio.replace("./", "");
+  }).catch(() => {
+    if ("speechSynthesis" in window) {
+      const utter = new SpeechSynthesisUtterance(scene.text);
+      utter.lang = "es-MX";
+      utter.rate = 0.95;
+      audioStatus.textContent = "Leyendo con voz del dispositivo (no se detectó " + scene.audio.replace("./", "") + ")";
+      window.speechSynthesis.speak(utter);
+    } else {
+      audioStatus.textContent = "Coloca el archivo " + scene.audio.replace("./", "") + " en la carpeta.";
+    }
+  });
+}
+
+function renderScene(key) {
+  stopAllAudio();
+  currentKey = key;
+  const scene = scenes[key];
+
+  badgeEl.textContent = scene.badge;
+  titleEl.textContent = scene.title;
+  textEl.textContent = scene.text;
+  promptEl.textContent = scene.prompt;
+  audioStatus.textContent = "Audio esperado: " + scene.audio.replace("./", "") + " (o voz integrada)";
+
+  fallbackEl.style.display = "none";
+  imgEl.style.display = "block";
+  expectedNameEl.textContent = scene.image.replace("./", "");
+  imgEl.src = scene.image;
+
+  feedbackEl.className = "feedback";
+  feedbackEl.textContent = "";
+  optionsEl.innerHTML = "";
+  nextEl.innerHTML = "";
+
+  scene.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      if (opt.restart) {
+        renderScene("escena1");
+        return;
+      }
+      if (opt.branch) {
+        renderScene(opt.branch);
+        return;
+      }
+      if (opt.correct) {
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent = opt.msg;
+        nextEl.innerHTML = "";
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = "Continuar a la siguiente escena →";
+        nextBtn.onclick = () => renderScene(scene.next);
+        nextEl.appendChild(nextBtn);
+      } else {
+        feedbackEl.className = "feedback err";
+        feedbackEl.textContent = opt.msg;
+      }
+    };
+    optionsEl.appendChild(btn);
+  });
+}
+
+document.getElementById("btn-play-audio").onclick = () => playNarration(scenes[currentKey]);
+document.getElementById("btn-stop-audio").onclick = stopAllAudio;
+
+renderScene("escena1");
+</script>
+</body>
+</html>
