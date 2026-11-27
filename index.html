@@ -273,11 +273,11 @@
   </div>
 
   <div class="visual-stage">
-    <img id="scene-img" class="scene-img" src="./escena1.jpg" alt="Escena del cuento"
+    <img id="scene-img" class="scene-img" src="./escena1.jfif" alt="Escena del cuento"
          onerror="this.style.display='none'; document.getElementById('img-fallback').style.display='flex';">
     <div id="img-fallback" class="img-fallback">
       <p>Guarda la imagen de esta escena en la ruta:</p>
-      <code id="expected-img-name">escena1.jpg</code>
+      <code id="expected-img-name">escena1.jfif</code>
     </div>
     <div class="particles"></div>
   </div>
@@ -289,7 +289,7 @@
     <div class="audio-bar">
       <button class="btn btn-primary" id="btn-play-audio">▶ Escuchar narración</button>
       <button class="btn" id="btn-stop-audio">⏹ Detener</button>
-      <span class="audio-hint" id="audio-status">Usa tu archivo MP3 en assets/audio/ o la voz del navegador</span>
+      <span class="audio-hint" id="audio-status">Usa tu archivo MP3 en  o la voz del navegador</span>
       <audio id="local-audio"></audio>
     </div>
 
@@ -307,8 +307,8 @@ const scenes = {
   escena1: {
     badge: "Escena 1 de 5",
     title: "La puerta detrás del librero",
-    image: "./escena1.jpg",
-    audio: "./assets/audio/escena1.mp3",
+    image: "./escena1.jfif",
+    audio: "./escena1.mp3",
     text: "Era una tarde lluviosa cuando Ari y Ale escucharon un sonido muy extraño... ¡Tic, tac, tic, tac! Pero no venía del reloj de la sala. Venía de una pequeña puerta de madera escondida detrás del librero antiguo. Al abrirla con cuidado, descubrieron un taller secreto lleno de relojes de bolsillo, engranajes de latón y frascos con chispas doradas. Sobre el mostrador había una nota escrita con tinta brillante que decía: 'Para avanzar sin despertar al guardián, toca el reloj que no tiene manecillas, pero sí guarda una luna'.",
     prompt: "Reto de observación: ¿Qué reloj deben tocar Ari y Ale?",
     options: [
@@ -321,8 +321,8 @@ const scenes = {
   escena2: {
     badge: "Escena 2 de 5",
     title: "El reloj que devora recuerdos",
-    image: "./escena2.jpg",
-    audio: "./assets/audio/escena2.mp3",
+    image: "./escena2.jfif",
+    audio: "./escena2.mp3",
     text: "En el centro del taller, Ari y Ale vieron un enorme reloj de cobre cuya aguja roja giraba hacia atrás. De pronto... ¡Fiuuu! El reloj absorbió una esfera luminosa que guardaba uno de sus recuerdos más divertidos juntas. Un pequeño autómata de madera saltó sobre la mesa y les advirtió: 'Si la aguja llega a las doce, ese recuerdo quedará atrapado para siempre. ¡Rápido, deben decidir por dónde empezar!'",
     prompt: "Decisión de camino: ¿Qué ruta eligen Ari y Ale?",
     options: [
@@ -333,8 +333,8 @@ const scenes = {
   escena3A: {
     badge: "Escena 3A de 5",
     title: "La Mesa de los Engranajes",
-    image: "./escena3a.jpg",
-    audio: "./assets/audio/escena3a.mp3",
+    image: "./escena3a.jfif",
+    audio: "./escena3a.mp3",
     text: "Ari sacó su lupa de latón y examinó los planos sobre la mesa. El mecanismo central necesitaba una pieza de repuesto para frenar el péndulo, pero había tres engranajes distintos sobre el tapete de fieltro. Había que elegir el único que tenía exactamente ocho dientes y un centro en forma de estrella.",
     prompt: "Acertijo mecánico: Selecciona la pieza correcta",
     options: [
@@ -347,8 +347,8 @@ const scenes = {
   escena3B: {
     badge: "Escena 3B de 5",
     title: "El Estante de los Frascos",
-    image: "./escena3b.jpg",
-    audio: "./assets/audio/escena3b.mp3",
+    image: "./escena3b.jfif",
+    audio: "./escena3b.mp3",
     text: "Ale subió con agilidad por la escalera de caracol sosteniendo su libreta. En lo alto, tres frascos de cristal brillaban con luz cálida, pero solo uno contenía el eco real de su recuerdo. Al acercar el oído, uno sonaba como lluvia, otro como el viento... y el tercero guardaba el sonido de sus propias risas.",
     prompt: "Acertijo sensorial: ¿Cuál frasco guarda su recuerdo?",
     options: [
@@ -361,8 +361,8 @@ const scenes = {
   escena4: {
     badge: "Escena 4 de 5",
     title: "El guardián del tiempo despierto",
-    image: "./escena4.jpg",
-    audio: "./assets/audio/escena4.mp3",
+    image: "./escena4.jfif",
+    audio: "./escena4.mp3",
     text: "¡BONG! Una campanada grave retumbó en todo el taller. En lo alto de una viga de madera, un búho mecánico hecho de latón, cuero y plumas de fieltro abrió sus grandes ojos de cristal ámbar. Bajó planeando frente a Ari y Ale y dijo con voz profunda: 'Han demostrado astucia, pero antes de liberar la esfera, respondan esto: ¿qué fue lo primero que vieron brillar al cruzar la puerta del taller?'",
     prompt: "Prueba de memoria de la Escena 1:",
     options: [
@@ -375,8 +375,8 @@ const scenes = {
   escena5: {
     badge: "Escena 5 de 5 — Final",
     title: "El regreso del recuerdo",
-    image: "./escena5.jpg",
-    audio: "./assets/audio/escena5.mp3",
+    image: "./escena5.jfif",
+    audio: "./escena5.mp3",
     text: "Los ojos del búho mecánico brillaron con aprobación. Con un giro suave de sus alas de latón, detuvo la aguja roja justo un segundo antes de las doce. La esfera luminosa flotó de vuelta hacia las manos de Ari y Ale, llenando el taller de una luz cálida y dorada. Antes de que cruzaran de regreso la puerta del librero, el guardián les entregó dos pequeñas llaves de bolsillo... como recordatorio de que las mejores aventuras siempre se viven juntas.",
     prompt: "¡Aventura completada!",
     options: [
