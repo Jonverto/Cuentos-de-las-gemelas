@@ -31,10 +31,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 16px;
+    padding: 20px 14px;
   }
 
   .book-container {
+    position: relative;
     width: 100%;
     max-width: 900px;
     background: var(--panel);
@@ -42,6 +43,50 @@
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+
+  /* Pantalla inicial para desbloquear el audio automático en celulares y PC */
+  .start-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 10, 7, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+  }
+
+  .start-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .start-card {
+    max-width: 480px;
+    width: 100%;
+    background: var(--panel);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  }
+
+  .start-card h2 {
+    color: var(--gold);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .start-card p {
+    color: var(--muted);
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
   }
 
   .header {
@@ -56,7 +101,7 @@
   }
 
   .header h1 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: var(--gold);
     letter-spacing: 0.5px;
   }
@@ -78,12 +123,19 @@
     background: #0e0b08;
     overflow: hidden;
     border-bottom: 2px solid var(--panel-border);
+    transition: opacity 0.45s ease;
   }
 
-  @keyframes kenBurns {
-    0% { transform: scale(1) translate(0, 0); }
-    50% { transform: scale(1.06) translate(-1%, -1%); }
-    100% { transform: scale(1) translate(0, 0); }
+  .visual-stage.fading {
+    opacity: 0.15;
+  }
+
+  @keyframes stopMotionBreath {
+    0%   { transform: scale(1.02) translate(0%, 0%) rotate(0deg); }
+    25%  { transform: scale(1.055) translate(-0.8%, -0.5%) rotate(-0.25deg); }
+    50%  { transform: scale(1.075) translate(0.6%, -0.8%) rotate(0.2deg); }
+    75%  { transform: scale(1.045) translate(-0.4%, 0.5%) rotate(-0.15deg); }
+    100% { transform: scale(1.02) translate(0%, 0%) rotate(0deg); }
   }
 
   .scene-img {
@@ -91,7 +143,95 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: kenBurns 18s ease-in-out infinite;
+    animation: stopMotionBreath 16s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Clip animado en bucle (se activa solo si subes escena1.mp4 ... escena5.mp4) */
+  .scene-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  .scene-video.active {
+    opacity: 1;
+  }
+
+  /* Luz cálida viva de taller */
+  .lamp-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 18%, rgba(255, 206, 115, 0.18), transparent 55%);
+    mix-blend-mode: screen;
+    animation: lampFlicker 4.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes lampFlicker {
+    0%   { opacity: 0.45; }
+    40%  { opacity: 0.85; }
+    70%  { opacity: 0.6; }
+    100% { opacity: 0.95; }
+  }
+
+  /* Efectos mágicos específicos por escena */
+  .magic-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .magic-fx.fx-orb {
+    opacity: 1;
+    background: radial-gradient(circle at 52% 54%, rgba(255, 224, 130, 0.35), transparent 22%);
+    mix-blend-mode: screen;
+    animation: pulseMagic 2.8s ease-in-out infinite;
+  }
+
+  .magic-fx.fx-jars {
+    opacity: 1;
+    background: radial-gradient(circle at 84% 22%, rgba(255, 215, 110, 0.38), transparent 26%);
+    mix-blend-mode: screen;
+    animation: pulseMagic 2.4s ease-in-out infinite;
+  }
+
+  .magic-fx.fx-owl {
+    opacity: 1;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 175, 65, 0.28), transparent 28%);
+    mix-blend-mode: screen;
+    animation: pulseMagic 3.2s ease-in-out infinite;
+  }
+
+  @keyframes pulseMagic {
+    0%, 100% { opacity: 0.35; transform: scale(0.96); }
+    50%      { opacity: 0.95; transform: scale(1.06); }
+  }
+
+  /* Partículas doradas flotando */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 18% 30%, rgba(230, 184, 92, 0.75), transparent),
+      radial-gradient(2.5px 2.5px at 68% 22%, rgba(255, 226, 150, 0.65), transparent),
+      radial-gradient(3px 3px at 44% 72%, rgba(230, 184, 92, 0.55), transparent),
+      radial-gradient(2px 2px at 84% 64%, rgba(255, 210, 120, 0.7), transparent),
+      radial-gradient(2px 2px at 32% 55%, rgba(255, 235, 170, 0.6), transparent);
+    animation: floatDust 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatDust {
+    from { transform: translateY(4px) translateX(-3px); opacity: 0.45; }
+    to   { transform: translateY(-12px) translateX(4px); opacity: 1; }
   }
 
   .img-fallback {
@@ -117,57 +257,45 @@
     font-size: 0.95rem;
   }
 
-  .particles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, rgba(230, 184, 92, 0.6), transparent),
-      radial-gradient(2px 2px at 70% 20%, rgba(255, 220, 140, 0.5), transparent),
-      radial-gradient(3px 3px at 45% 75%, rgba(230, 184, 92, 0.45), transparent),
-      radial-gradient(2px 2px at 85% 65%, rgba(255, 210, 120, 0.55), transparent);
-    animation: floatDust 7s ease-in-out infinite alternate;
-  }
-
-  @keyframes floatDust {
-    from { transform: translateY(0px); opacity: 0.5; }
-    to { transform: translateY(-10px); opacity: 1; }
-  }
-
   .story-body {
-    padding: 28px;
+    padding: 24px;
+    transition: opacity 0.35s ease;
+  }
+
+  .story-body.fading {
+    opacity: 0.25;
   }
 
   .scene-title {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     color: var(--gold);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .story-text {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     line-height: 1.75;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     color: var(--text);
   }
 
   .audio-bar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background: #1b140f;
     padding: 12px 16px;
     border-radius: 10px;
     border: 1px solid var(--panel-border);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     flex-wrap: wrap;
   }
 
   .btn {
     font-family: sans-serif;
     font-weight: 600;
-    font-size: 0.95rem;
-    padding: 10px 18px;
+    font-size: 0.92rem;
+    padding: 10px 16px;
     border-radius: 8px;
     border: 1px solid var(--gold);
     background: transparent;
@@ -194,6 +322,7 @@
     font-family: sans-serif;
     font-size: 0.82rem;
     color: var(--muted);
+    flex: 1 1 200px;
   }
 
   .interaction-box {
@@ -229,9 +358,32 @@
     transition: all 0.2s ease;
   }
 
-  .option-btn:hover {
+  .option-btn:hover:not(:disabled) {
     border-color: var(--gold);
     background: #33271e;
+  }
+
+  .option-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .option-btn.selected-ok {
+    border-color: var(--success);
+    background: rgba(78, 154, 103, 0.28);
+    color: #d7fbe3;
+    opacity: 1;
+  }
+
+  .option-btn.shake {
+    animation: shakeBtn 0.35s ease;
+    border-color: var(--error);
+  }
+
+  @keyframes shakeBtn {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
   }
 
   .feedback {
@@ -256,15 +408,17 @@
     border: 1px solid var(--error);
     color: #f7c1c1;
   }
-
-  .next-container {
-    margin-top: 18px;
-    display: flex;
-    justify-content: flex-end;
-  }
 </style>
 </head>
 <body>
+
+<div class="start-overlay" id="start-overlay">
+  <div class="start-card">
+    <h2>El Taller de los Relojes que Guardan Recuerdos</h2>
+    <p>Una aventura interactiva de Ari y Ale. Toca el botón para iniciar con narración automática en cada escena.</p>
+    <button class="btn btn-primary" id="btn-start-story">✨ Comenzar el cuento</button>
+  </div>
+</div>
 
 <div class="book-container">
   <div class="header">
@@ -272,49 +426,56 @@
     <span class="scene-badge" id="scene-badge">Escena 1</span>
   </div>
 
-  <div class="visual-stage">
+  <div class="visual-stage" id="visual-stage">
     <img id="scene-img" class="scene-img" src="./escena1.jfif" alt="Escena del cuento"
          onerror="this.style.display='none'; document.getElementById('img-fallback').style.display='flex';">
+    <video id="scene-video" class="scene-video" muted loop playsinline preload="auto"></video>
     <div id="img-fallback" class="img-fallback">
-      <p>Guarda la imagen de esta escena en la ruta:</p>
+      <p>Verifica que este archivo esté en la misma carpeta que index.html:</p>
       <code id="expected-img-name">escena1.jfif</code>
     </div>
+    <div class="lamp-glow"></div>
+    <div class="magic-fx" id="magic-fx"></div>
     <div class="particles"></div>
   </div>
 
-  <div class="story-body">
+  <div class="story-body" id="story-body">
     <h2 class="scene-title" id="scene-title"></h2>
     <p class="story-text" id="story-text"></p>
 
     <div class="audio-bar">
-      <button class="btn btn-primary" id="btn-play-audio">▶ Escuchar narración</button>
-      <button class="btn" id="btn-stop-audio">⏹ Detener</button>
-      <span class="audio-hint" id="audio-status">Usa tu archivo MP3 en  o la voz del navegador</span>
-      <audio id="local-audio"></audio>
+      <button class="btn btn-primary" id="btn-toggle-audio">⏸ Pausar</button>
+      <button class="btn" id="btn-restart-audio">↺ Volver a escuchar</button>
+      <span class="audio-hint" id="audio-status">Listo para iniciar narración...</span>
+      <audio id="local-audio" preload="auto"></audio>
     </div>
 
     <div class="interaction-box">
       <div class="interaction-prompt" id="interaction-prompt"></div>
       <div class="options-grid" id="options-grid"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="next-container" id="next-container"></div>
     </div>
   </div>
 </div>
 
 <script>
+const AUTO_AUDIO_DELAY_MS = 2000;   // Pausa de 2 segundos antes de iniciar el audio automáticamente
+const AUTO_ADVANCE_DELAY_MS = 1800; // Pausa breve tras acertar antes de cambiar de escena
+
 const scenes = {
   escena1: {
     badge: "Escena 1 de 5",
     title: "La puerta detrás del librero",
     image: "./escena1.jfif",
+    video: "./escena1.mp4",
     audio: "./escena1.mp3",
+    fx: "",
     text: "Era una tarde lluviosa cuando Ari y Ale escucharon un sonido muy extraño... ¡Tic, tac, tic, tac! Pero no venía del reloj de la sala. Venía de una pequeña puerta de madera escondida detrás del librero antiguo. Al abrirla con cuidado, descubrieron un taller secreto lleno de relojes de bolsillo, engranajes de latón y frascos con chispas doradas. Sobre el mostrador había una nota escrita con tinta brillante que decía: 'Para avanzar sin despertar al guardián, toca el reloj que no tiene manecillas, pero sí guarda una luna'.",
     prompt: "Reto de observación: ¿Qué reloj deben tocar Ari y Ale?",
     options: [
-      { label: "Un reloj despertador clásico con campanas de bronce", correct: false, msg: "¡Cuidado! Ese tiene manecillas y podría sonar muy fuerte." },
-      { label: "El reloj de bolsillo con fase lunar y sin agujas", correct: true, msg: "¡Exacto! El reloj lunar hace un suave clic y abre el paso sin hacer ruido." },
-      { label: "Un reloj de sol antiguo grabado en piedra", correct: false, msg: "Ese tampoco tiene luna. Revisa bien la pista de la nota." }
+      { label: "Un reloj despertador clásico con campanas de bronce", correct: false, msg: "¡Cuidado! Ese tiene manecillas y podría sonar muy fuerte. Intenta con otra opción." },
+      { label: "El reloj de bolsillo con fase lunar y sin agujas", correct: true, msg: "¡Exacto! El reloj lunar hace un suave clic y abre el paso..." },
+      { label: "Un reloj de sol antiguo grabado en piedra", correct: false, msg: "Ese tampoco tiene luna. Revisa bien la pista de la nota e intenta de nuevo." }
     ],
     next: "escena2"
   },
@@ -322,25 +483,29 @@ const scenes = {
     badge: "Escena 2 de 5",
     title: "El reloj que devora recuerdos",
     image: "./escena2.jfif",
+    video: "./escena2.mp4",
     audio: "./escena2.mp3",
+    fx: "fx-orb",
     text: "En el centro del taller, Ari y Ale vieron un enorme reloj de cobre cuya aguja roja giraba hacia atrás. De pronto... ¡Fiuuu! El reloj absorbió una esfera luminosa que guardaba uno de sus recuerdos más divertidos juntas. Un pequeño autómata de madera saltó sobre la mesa y les advirtió: 'Si la aguja llega a las doce, ese recuerdo quedará atrapado para siempre. ¡Rápido, deben decidir por dónde empezar!'",
     prompt: "Decisión de camino: ¿Qué ruta eligen Ari y Ale?",
     options: [
-      { label: "Seguir el rastro de polvo dorado con Ari hacia la Mesa de los Engranajes", branch: "escena3A" },
-      { label: "Subir con Ale por la escalera de caracol hacia el Estante de los Frascos", branch: "escena3B" }
+      { label: "Seguir el rastro de polvo dorado con Ari hacia la Mesa de los Engranajes", branch: "escena3A", msg: "¡Excelente elección! Vamos hacia la Mesa de los Engranajes..." },
+      { label: "Subir con Ale por la escalera de caracol hacia el Estante de los Frascos", branch: "escena3B", msg: "¡Excelente elección! Subiendo hacia el Estante de los Frascos..." }
     ]
   },
   escena3A: {
     badge: "Escena 3A de 5",
     title: "La Mesa de los Engranajes",
     image: "./escena3a.jfif",
+    video: "./escena3a.mp4",
     audio: "./escena3a.mp3",
+    fx: "",
     text: "Ari sacó su lupa de latón y examinó los planos sobre la mesa. El mecanismo central necesitaba una pieza de repuesto para frenar el péndulo, pero había tres engranajes distintos sobre el tapete de fieltro. Había que elegir el único que tenía exactamente ocho dientes y un centro en forma de estrella.",
     prompt: "Acertijo mecánico: Selecciona la pieza correcta",
     options: [
-      { label: "Engranaje de seis dientes con centro redondo", correct: false, msg: "No encaja en el eje central; tiene muy pocos dientes." },
-      { label: "Engranaje de ocho dientes con centro de estrella", correct: true, msg: "¡Perfecto! La pieza encaja con precisión y frena el avance del reloj." },
-      { label: "Engranaje de doce dientes con centro cuadrado", correct: false, msg: "Ese es demasiado grande para el mecanismo." }
+      { label: "Engranaje de seis dientes con centro redondo", correct: false, msg: "No encaja en el eje central; tiene muy pocos dientes. Prueba otra pieza." },
+      { label: "Engranaje de ocho dientes con centro de estrella", correct: true, msg: "¡Perfecto! La pieza encaja con precisión y frena el avance del reloj..." },
+      { label: "Engranaje de doce dientes con centro cuadrado", correct: false, msg: "Ese es demasiado grande para el mecanismo. Intenta otra opción." }
     ],
     next: "escena4"
   },
@@ -348,13 +513,15 @@ const scenes = {
     badge: "Escena 3B de 5",
     title: "El Estante de los Frascos",
     image: "./escena3b.jfif",
+    video: "./escena3b.mp4",
     audio: "./escena3b.mp3",
+    fx: "fx-jars",
     text: "Ale subió con agilidad por la escalera de caracol sosteniendo su libreta. En lo alto, tres frascos de cristal brillaban con luz cálida, pero solo uno contenía el eco real de su recuerdo. Al acercar el oído, uno sonaba como lluvia, otro como el viento... y el tercero guardaba el sonido de sus propias risas.",
     prompt: "Acertijo sensorial: ¿Cuál frasco guarda su recuerdo?",
     options: [
-      { label: "El frasco azul que suena como gotas de lluvia", correct: false, msg: "Ese guarda el recuerdo de una tormenta de verano." },
-      { label: "El frasco dorado donde se escuchan sus risas", correct: true, msg: "¡Sí! Al abrirlo, la energía del recuerdo ilumina el mecanismo." },
-      { label: "El frasco verde que suena como el viento", correct: false, msg: "Ese pertenece a una tarde en el bosque." }
+      { label: "El frasco azul que suena como gotas de lluvia", correct: false, msg: "Ese guarda el recuerdo de una tormenta de verano. Escucha bien otra opción." },
+      { label: "El frasco dorado donde se escuchan sus risas", correct: true, msg: "¡Sí! Al abrirlo, la energía del recuerdo ilumina el mecanismo..." },
+      { label: "El frasco verde que suena como el viento", correct: false, msg: "Ese pertenece a una tarde en el bosque. Intenta de nuevo." }
     ],
     next: "escena4"
   },
@@ -362,12 +529,14 @@ const scenes = {
     badge: "Escena 4 de 5",
     title: "El guardián del tiempo despierto",
     image: "./escena4.jfif",
+    video: "./escena4.mp4",
     audio: "./escena4.mp3",
+    fx: "fx-owl",
     text: "¡BONG! Una campanada grave retumbó en todo el taller. En lo alto de una viga de madera, un búho mecánico hecho de latón, cuero y plumas de fieltro abrió sus grandes ojos de cristal ámbar. Bajó planeando frente a Ari y Ale y dijo con voz profunda: 'Han demostrado astucia, pero antes de liberar la esfera, respondan esto: ¿qué fue lo primero que vieron brillar al cruzar la puerta del taller?'",
     prompt: "Prueba de memoria de la Escena 1:",
     options: [
       { label: "Un mapa antiguo de estrellas", correct: false, msg: "El búho niega con la cabeza. Intenta recordar la primera escena." },
-      { label: "Frascos con chispas doradas", correct: true, msg: "¡Correcto! El búho inclina sus alas de latón con aprobación." },
+      { label: "Frascos con chispas doradas", correct: true, msg: "¡Correcto! El búho inclina sus alas de latón con aprobación..." },
       { label: "Una llave gigante de plata", correct: false, msg: "No había llaves gigantes al entrar. Prueba otra opción." }
     ],
     next: "escena5"
@@ -376,7 +545,9 @@ const scenes = {
     badge: "Escena 5 de 5 — Final",
     title: "El regreso del recuerdo",
     image: "./escena5.jfif",
+    video: "./escena5.mp4",
     audio: "./escena5.mp3",
+    fx: "fx-orb",
     text: "Los ojos del búho mecánico brillaron con aprobación. Con un giro suave de sus alas de latón, detuvo la aguja roja justo un segundo antes de las doce. La esfera luminosa flotó de vuelta hacia las manos de Ari y Ale, llenando el taller de una luz cálida y dorada. Antes de que cruzaran de regreso la puerta del librero, el guardián les entregó dos pequeñas llaves de bolsillo... como recordatorio de que las mejores aventuras siempre se viven juntas.",
     prompt: "¡Aventura completada!",
     options: [
@@ -386,7 +557,18 @@ const scenes = {
 };
 
 let currentKey = "escena1";
+let audioDelayTimer = null;
+let transitionTimer = null;
+let usingSpeechFallback = false;
+let storyStarted = false;
+
+const startOverlay = document.getElementById("start-overlay");
+const btnStartStory = document.getElementById("btn-start-story");
+const visualStage = document.getElementById("visual-stage");
+const storyBody = document.getElementById("story-body");
 const imgEl = document.getElementById("scene-img");
+const videoEl = document.getElementById("scene-video");
+const magicFxEl = document.getElementById("magic-fx");
 const fallbackEl = document.getElementById("img-fallback");
 const expectedNameEl = document.getElementById("expected-img-name");
 const badgeEl = document.getElementById("scene-badge");
@@ -395,92 +577,257 @@ const textEl = document.getElementById("story-text");
 const promptEl = document.getElementById("interaction-prompt");
 const optionsEl = document.getElementById("options-grid");
 const feedbackEl = document.getElementById("feedback");
-const nextEl = document.getElementById("next-container");
 const localAudio = document.getElementById("local-audio");
 const audioStatus = document.getElementById("audio-status");
+const btnToggle = document.getElementById("btn-toggle-audio");
+const btnRestart = document.getElementById("btn-restart-audio");
 
-function stopAllAudio() {
-  localAudio.pause();
-  localAudio.currentTime = 0;
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
+function clearTimers() {
+  if (audioDelayTimer) {
+    clearTimeout(audioDelayTimer);
+    audioDelayTimer = null;
+  }
+  if (transitionTimer) {
+    clearTimeout(transitionTimer);
+    transitionTimer = null;
   }
 }
 
-function playNarration(scene) {
-  stopAllAudio();
-  localAudio.src = scene.audio;
+function stopAllAudio() {
+  clearTimeout(audioDelayTimer);
+  audioDelayTimer = null;
+  localAudio.pause();
+  localAudio.currentTime = 0;
+  usingSpeechFallback = false;
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  btnToggle.textContent = "▶ Escuchar";
+}
+
+function unlockMobileAudio(src) {
+  localAudio.src = src;
+  localAudio.muted = true;
   localAudio.play().then(() => {
-    audioStatus.textContent = "Reproduciendo: " + scene.audio.replace("./", "");
+    localAudio.pause();
+    localAudio.currentTime = 0;
+    localAudio.muted = false;
   }).catch(() => {
-    if ("speechSynthesis" in window) {
-      const utter = new SpeechSynthesisUtterance(scene.text);
-      utter.lang = "es-MX";
-      utter.rate = 0.95;
-      audioStatus.textContent = "Leyendo con voz del dispositivo (no se detectó " + scene.audio.replace("./", "") + ")";
-      window.speechSynthesis.speak(utter);
-    } else {
-      audioStatus.textContent = "Coloca el archivo " + scene.audio.replace("./", "") + " en la carpeta.";
-    }
+    localAudio.muted = false;
   });
 }
 
-function renderScene(key) {
-  stopAllAudio();
-  currentKey = key;
-  const scene = scenes[key];
+function playSpeechFallback(scene) {
+  if (!("speechSynthesis" in window)) {
+    audioStatus.textContent = "No se detectó " + scene.audio.replace("./", "");
+    btnToggle.textContent = "▶ Escuchar";
+    return;
+  }
+  usingSpeechFallback = true;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(scene.text);
+  utter.lang = "es-MX";
+  utter.rate = 0.95;
+  utter.onstart = () => {
+    btnToggle.textContent = "⏸ Pausar";
+    audioStatus.textContent = "Narrando con voz del dispositivo...";
+  };
+  utter.onend = () => {
+    btnToggle.textContent = "▶ Escuchar";
+    audioStatus.textContent = "Narración terminada.";
+  };
+  window.speechSynthesis.speak(utter);
+}
 
-  badgeEl.textContent = scene.badge;
-  titleEl.textContent = scene.title;
-  textEl.textContent = scene.text;
-  promptEl.textContent = scene.prompt;
-  audioStatus.textContent = "Audio esperado: " + scene.audio.replace("./", "") + " (o voz integrada)";
+function startNarration(scene, fromBeginning = true) {
+  clearTimeout(audioDelayTimer);
+  audioDelayTimer = null;
+  localAudio.muted = false;
 
+  if (fromBeginning) {
+    localAudio.pause();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    usingSpeechFallback = false;
+    localAudio.src = scene.audio;
+    localAudio.currentTime = 0;
+  }
+
+  localAudio.play().then(() => {
+    usingSpeechFallback = false;
+    btnToggle.textContent = "⏸ Pausar";
+    audioStatus.textContent = "Escuchando narración...";
+  }).catch(() => {
+    playSpeechFallback(scene);
+  });
+}
+
+localAudio.addEventListener("ended", () => {
+  btnToggle.textContent = "▶ Escuchar";
+  audioStatus.textContent = "Narración terminada. Elige tu respuesta o vuelve a escuchar.";
+});
+
+btnToggle.onclick = () => {
+  const scene = scenes[currentKey];
+
+  // Si estaba en la pausa de 2 segundos, arranca de inmediato
+  if (audioDelayTimer) {
+    startNarration(scene, true);
+    return;
+  }
+
+  if (usingSpeechFallback && "speechSynthesis" in window) {
+    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+      window.speechSynthesis.pause();
+      btnToggle.textContent = "▶ Reanudar";
+      audioStatus.textContent = "Narración en pausa.";
+    } else if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      btnToggle.textContent = "⏸ Pausar";
+      audioStatus.textContent = "Narrando con voz del dispositivo...";
+    } else {
+      startNarration(scene, true);
+    }
+    return;
+  }
+
+  if (!localAudio.paused && !localAudio.ended) {
+    localAudio.pause();
+    btnToggle.textContent = "▶ Reanudar";
+    audioStatus.textContent = "Narración en pausa.";
+  } else if (localAudio.ended || !localAudio.src) {
+    startNarration(scene, true);
+  } else {
+    localAudio.play().then(() => {
+      btnToggle.textContent = "⏸ Pausar";
+      audioStatus.textContent = "Escuchando narración...";
+    }).catch(() => startNarration(scene, true));
+  }
+};
+
+btnRestart.onclick = () => {
+  startNarration(scenes[currentKey], true);
+};
+
+function loadSceneVisual(scene) {
   fallbackEl.style.display = "none";
   imgEl.style.display = "block";
   expectedNameEl.textContent = scene.image.replace("./", "");
   imgEl.src = scene.image;
 
-  feedbackEl.className = "feedback";
-  feedbackEl.textContent = "";
-  optionsEl.innerHTML = "";
-  nextEl.innerHTML = "";
+  magicFxEl.className = "magic-fx" + (scene.fx ? " " + scene.fx : "");
 
-  scene.options.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.textContent = opt.label;
-    btn.onclick = () => {
-      if (opt.restart) {
-        renderScene("escena1");
-        return;
-      }
-      if (opt.branch) {
-        renderScene(opt.branch);
-        return;
-      }
-      if (opt.correct) {
-        feedbackEl.className = "feedback ok";
-        feedbackEl.textContent = opt.msg;
-        nextEl.innerHTML = "";
-        const nextBtn = document.createElement("button");
-        nextBtn.className = "btn btn-primary";
-        nextBtn.textContent = "Continuar a la siguiente escena →";
-        nextBtn.onclick = () => renderScene(scene.next);
-        nextEl.appendChild(nextBtn);
-      } else {
-        feedbackEl.className = "feedback err";
-        feedbackEl.textContent = opt.msg;
-      }
+  // Si existe un clip animado escenaX.mp4 en la carpeta, se activa en bucle automáticamente
+  videoEl.classList.remove("active");
+  videoEl.pause();
+  videoEl.removeAttribute("src");
+  videoEl.load();
+
+  if (scene.video) {
+    videoEl.src = scene.video;
+    videoEl.onloadeddata = () => {
+      videoEl.play().then(() => {
+        videoEl.classList.add("active");
+      }).catch(() => {});
     };
-    optionsEl.appendChild(btn);
-  });
+    videoEl.onerror = () => {
+      videoEl.classList.remove("active");
+    };
+  }
 }
 
-document.getElementById("btn-play-audio").onclick = () => playNarration(scenes[currentKey]);
-document.getElementById("btn-stop-audio").onclick = stopAllAudio;
+function renderScene(key, autoPlayAudio = true) {
+  clearTimers();
+  stopAllAudio();
+  currentKey = key;
+  const scene = scenes[key];
 
-renderScene("escena1");
+  visualStage.classList.add("fading");
+  storyBody.classList.add("fading");
+
+  setTimeout(() => {
+    badgeEl.textContent = scene.badge;
+    titleEl.textContent = scene.title;
+    textEl.textContent = scene.text;
+    promptEl.textContent = scene.prompt;
+
+    loadSceneVisual(scene);
+
+    feedbackEl.className = "feedback";
+    feedbackEl.textContent = "";
+    optionsEl.innerHTML = "";
+
+    scene.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt.label;
+      btn.onclick = () => {
+        if (opt.restart) {
+          renderScene("escena1", true);
+          return;
+        }
+
+        if (opt.branch) {
+          stopAllAudio();
+          Array.from(optionsEl.children).forEach(b => b.disabled = true);
+          btn.classList.add("selected-ok");
+          feedbackEl.className = "feedback ok";
+          feedbackEl.textContent = opt.msg;
+          transitionTimer = setTimeout(() => {
+            renderScene(opt.branch, true);
+          }, 1300);
+          return;
+        }
+
+        if (opt.correct) {
+          stopAllAudio();
+          Array.from(optionsEl.children).forEach(b => b.disabled = true);
+          btn.classList.add("selected-ok");
+          feedbackEl.className = "feedback ok";
+          feedbackEl.textContent = opt.msg;
+          transitionTimer = setTimeout(() => {
+            renderScene(scene.next, true);
+          }, AUTO_ADVANCE_DELAY_MS);
+        } else {
+          // Respuesta incorrecta: NO avanza hasta elegir la correcta
+          btn.classList.remove("shake");
+          void btn.offsetWidth;
+          btn.classList.add("shake");
+          feedbackEl.className = "feedback err";
+          feedbackEl.textContent = opt.msg;
+        }
+      };
+      optionsEl.appendChild(btn);
+    });
+
+    visualStage.classList.remove("fading");
+    storyBody.classList.remove("fading");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (autoPlayAudio && storyStarted) {
+      btnToggle.textContent = "▶ Escuchar ya";
+      audioStatus.textContent = "Iniciando narración en 2 segundos...";
+      audioDelayTimer = setTimeout(() => {
+        startNarration(scene, true);
+      }, AUTO_AUDIO_DELAY_MS);
+    } else {
+      btnToggle.textContent = "▶ Escuchar";
+      audioStatus.textContent = "Listo para iniciar narración.";
+    }
+  }, 220);
+}
+
+btnStartStory.onclick = () => {
+  storyStarted = true;
+  startOverlay.classList.add("hidden");
+  unlockMobileAudio(scenes.escena1.audio);
+  btnToggle.textContent = "▶ Escuchar ya";
+  audioStatus.textContent = "Iniciando narración en 2 segundos...";
+  audioDelayTimer = setTimeout(() => {
+    startNarration(scenes[currentKey], true);
+  }, AUTO_AUDIO_DELAY_MS);
+};
+
+renderScene("escena1", false);
 </script>
 </body>
 </html>
